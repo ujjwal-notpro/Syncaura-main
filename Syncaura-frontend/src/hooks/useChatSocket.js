@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { io } from "socket.io-client";
-import { receiveMessage } from "../redux/slices/chatSlice";
+import { receiveMessage, messageRead } from "../redux/slices/chatSlice";
 
 export const useChatSocket = (channelId) => {
   const dispatch = useDispatch();
@@ -10,7 +10,7 @@ export const useChatSocket = (channelId) => {
 
   useEffect(() => {
     if (!user) return;
-    
+
     const apiBase = import.meta.env.VITE_API_URL || "http://localhost:5000";
     socketRef.current = io(apiBase);
     const socket = socketRef.current;
